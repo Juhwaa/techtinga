@@ -1,6 +1,7 @@
 from django.shortcuts import get_object_or_404
 from django.utils.dateparse import parse_date
-from rest_framework import status
+from rest_framework import status, viewsets
+from rest_framework.permissions import DjangoModelPermissions
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -81,4 +82,24 @@ class TarefasPorColaboradorView(APIView):
         serializer = TarefaSerializer(tarefas, many=True)
         return Response(serializer.data)
 
-# Create your views here.
+
+class ProjetoViewSet(viewsets.ModelViewSet):
+    """
+    CRUD de projetos: GET (lista e detalhe), POST, PUT, PATCH e DELETE.
+    Autenticacao por token e permissoes padrao do Django (DjangoModelPermissions).
+    """
+
+    queryset = Projeto.objects.all().order_by("codigo")
+    serializer_class = ProjetoSerializer
+    permission_classes = [DjangoModelPermissions]
+
+
+class TarefaViewSet(viewsets.ModelViewSet):
+    """
+    CRUD de tarefas: GET (lista e detalhe), POST, PUT, PATCH e DELETE.
+    Autenticacao por token e permissoes padrao do Django (DjangoModelPermissions).
+    """
+
+    queryset = Tarefa.objects.all().order_by("criacao")
+    serializer_class = TarefaSerializer
+    permission_classes = [DjangoModelPermissions]
