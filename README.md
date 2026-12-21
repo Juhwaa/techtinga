@@ -64,3 +64,12 @@ As permissões seguem o padrão do Django (`DjangoModelPermissions`).
 | DELETE | `/api/tarefas/<id>/` | Remove uma tarefa |
 
 As regras de negócio dos modelos (data da tarefa posterior ao início do projeto, projeto fechado não recebe tarefas, etc.) também valem na API e retornam erro 400.
+
+
+## Relatório anual (somente GET)
+
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/api/relatorios/tarefas/<ano>/` | Relatório das tarefas criadas no ano informado |
+
+Exemplo: `/api/relatorios/tarefas/2026/`. A resposta traz os projetos que têm alguma tarefa no ano e, para cada um, os totalizadores de tarefas concluídas (`DONE`) e atrasadas (`DELAYED`), com quantidade, horas estimadas, horas registradas e a lista de tarefas.

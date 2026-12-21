@@ -9,6 +9,7 @@ from gestao.views import (
     TarefasPorProjetoView,
     TarefaViewSet,
 )
+from gestao.views_relatorio import RelatorioAnualView
 
 router = DefaultRouter()
 router.register("projetos", ProjetoViewSet, basename="projeto")
@@ -32,6 +33,12 @@ urlpatterns = [
         "consultas/tarefas/",
         TarefasPorColaboradorView.as_view(),
         name="consulta-tarefas-colaborador",
+    ),
+    # relatorio anual (item i): somente GET
+    path(
+        "relatorios/tarefas/<int:ano>/",
+        RelatorioAnualView.as_view(),
+        name="relatorio-anual",
     ),
     # CRUD (item h): /projetos/ e /tarefas/
     path("", include(router.urls)),

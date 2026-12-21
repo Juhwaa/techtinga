@@ -42,3 +42,22 @@ class TarefaSerializer(serializers.ModelSerializer):
             return super().update(instance, validated_data)
         except ErroDjango as erro:
             raise serializers.ValidationError(erro.message_dict)
+
+
+class TarefaRelatorioSerializer(serializers.ModelSerializer):
+    """
+    Campos de cada tarefa no relatorio anual (somente leitura).
+    """
+
+    class Meta:
+        model = Tarefa
+        fields = [
+            "titulo",
+            "linguagem",
+            "estimativa_horas",
+            "horas_registradas",
+            "status",
+            "responsavel",
+            "criacao",
+            "conclusao",
+        ]
